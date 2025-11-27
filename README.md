@@ -184,6 +184,32 @@ Selected the **UCI Online Retail Dataset** from the [UCI Machine Learning Reposi
 5. **Time granularity** - Timestamps enable hourly/daily analysis
 6. **Currency** - GBP (British Pounds) for international business context
 
+### Setup
+
+It is recommended to use a virtual environment to manage dependencies.
+
+#### 1. Create and Activate Virtual Environment
+
+**Mac/Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+**Windows:**
+```bash
+python -m venv venv
+.\venv\Scripts\activate
+```
+
+#### 2. Install Dependencies and Download Dataset
+
+```bash
+cd intuit-build-challenge
+pip install -r requirements.txt
+python3 "Task 2/utils/download_dataset.py"
+```
+
 ### Run the Application
 
 ```bash
