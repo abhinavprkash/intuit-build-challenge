@@ -1,7 +1,12 @@
 import os
 import sys
+import ssl
+import certifi
 import pandas as pd
 from ucimlrepo import fetch_ucirepo
+
+os.environ['SSL_CERT_FILE'] = certifi.where()
+os.environ['REQUESTS_CA_BUNDLE'] = certifi.where()
 
 # Target path: Task 2/src/test/resources/Online_Retail.csv
 # We need to go up one level from 'utils' to 'Task 2', then to 'src/test/resources'
@@ -39,6 +44,8 @@ def download_and_convert():
         print("Done.")
         
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
 
