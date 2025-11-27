@@ -11,25 +11,25 @@ intuit-build-challenge/
 ├── README.md
 ├── Task 1/                          # Producer-Consumer Pattern
 │   └── src/
-│       ├── main/python/producer_consumer/
+│       ├── main/producer_consumer/
 │       │   ├── __init__.py
 │       │   ├── producer.py          # Producer class with source container
 │       │   ├── consumer.py          # Consumer class with destination container
 │       │   └── main.py              # Application entry point
-│       └── test/python/producer_consumer/
+│       └── test/producer_consumer/
 │           ├── __init__.py
 │           └── test_producer_consumer.py
 │
 └── Task 2/                          # CSV Data Analysis
     └── src/
-        ├── main/python/csv_analysis/
+        ├── main/csv_analysis/
         │   ├── __init__.py
         │   ├── model.py             # Immutable SalesRecord dataclass
         │   ├── parser.py            # CSV parsing with multiple datetime formats
         │   ├── analyzer.py          # 20+ functional analysis functions
         │   └── main.py              # Application entry point
         └── test/
-            ├── python/csv_analysis/
+            ├── csv_analysis/
             │   ├── __init__.py
             │   └── test_csv_analysis.py
             └── resources/
@@ -42,6 +42,33 @@ intuit-build-challenge/
 
 - **Python 3.10+** (tested on Python 3.12)
 - No external dependencies required (uses standard library only)
+
+---
+
+## 🛠️ Installation & Setup
+
+It is recommended to use a virtual environment to manage dependencies.
+
+### 1. Create and Activate Virtual Environment
+
+**Mac/Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+**Windows:**
+```bash
+python -m venv venv
+.\venv\Scripts\activate
+```
+
+### 2. Install Dependencies
+
+```bash
+cd intuit-build-challenge
+pip install -r requirements.txt
+```
 
 ---
 
@@ -60,14 +87,14 @@ Implementation of the classic producer-consumer pattern demonstrating:
 
 ```bash
 cd intuit-build-challenge
-PYTHONPATH="Task 1/src/main/python" python3 "Task 1/src/main/python/producer_consumer/main.py"
+PYTHONPATH="Task 1/src/main" python3 "Task 1/src/main/producer_consumer/main.py"
 ```
 
 ### Run Tests (11 tests)
 
 ```bash
 cd intuit-build-challenge
-PYTHONPATH="Task 1/src/main/python" python3 "Task 1/src/test/python/producer_consumer/test_producer_consumer.py"
+PYTHONPATH="Task 1/src/main" python3 "Task 1/src/test/producer_consumer/test_producer_consumer.py"
 ```
 
 ### Sample Output
@@ -184,29 +211,12 @@ Selected the **UCI Online Retail Dataset** from the [UCI Machine Learning Reposi
 5. **Time granularity** - Timestamps enable hourly/daily analysis
 6. **Currency** - GBP (British Pounds) for international business context
 
-### Setup
+### Setup Dataset
 
-It is recommended to use a virtual environment to manage dependencies.
-
-#### 1. Create and Activate Virtual Environment
-
-**Mac/Linux:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-**Windows:**
-```bash
-python -m venv venv
-.\venv\Scripts\activate
-```
-
-#### 2. Install Dependencies and Download Dataset
+Before running the application or tests, download the required dataset:
 
 ```bash
 cd intuit-build-challenge
-pip install -r requirements.txt
 python3 "Task 2/utils/download_dataset.py"
 ```
 
@@ -214,14 +224,14 @@ python3 "Task 2/utils/download_dataset.py"
 
 ```bash
 cd intuit-build-challenge
-PYTHONPATH="Task 2/src/main/python" python3 "Task 2/src/main/python/csv_analysis/main.py"
+PYTHONPATH="Task 2/src/main" python3 "Task 2/src/main/csv_analysis/main.py"
 ```
 
 ### Run Tests (39 tests)
 
 ```bash
 cd intuit-build-challenge
-PYTHONPATH="Task 2/src/main/python" python3 "Task 2/src/test/python/csv_analysis/test_csv_analysis.py"
+PYTHONPATH="Task 2/src/main" python3 "Task 2/src/test/csv_analysis/test_csv_analysis.py"
 ```
 
 ### Sample Output
